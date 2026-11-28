@@ -1,0 +1,97 @@
+{
+    "scene_id": "scene_001",
+    "image": "scene_001.png",
+    "total_boxes": 10,
+    "boxes": [
+        {
+            "box_id": "B001",
+            "color": "blue",
+            "shelf_number": 3,
+            "position": {
+                "x": 520,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B002",
+            "color": "blue",
+            "shelf_number": 2,
+            "position": {
+                "x": 390,
+                "y": 200
+            }
+        },
+        {
+            "box_id": "B003",
+            "color": "green",
+            "shelf_number": 1,
+            "position": {
+                "x": 260,
+                "y": 80
+            }
+        },
+        {
+            "box_id": "B004",
+            "color": "blue",
+            "shelf_number": 2,
+            "position": {
+                "x": 520,
+                "y": 200
+            }
+        },
+        {
+            "box_id": "B005",
+            "color": "green",
+            "shelf_number": 3,
+            "position": {
+                "x": 130,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B006",
+            "color": "green",
+            "shelf_number": 2,
+            "position": {
+                "x": 260,
+                "y": 200
+            }
+        },
+        {
+            "box_id": "B007",
+            "color": "green",
+            "shelf_number": 1,
+            "position": {
+                "x": 130,
+                "y": 80
+            }
+        },
+        {
+            "box_id": "B008",
+            "color": "red",
+            "shelf_number": 3,
+            "position": {
+                "x": 260,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B009",
+            "color": "green",
+            "shelf_number": 3,
+            "position": {
+                "x": 390,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B010",
+            "color": "red",
+            "shelf_number": 2,
+            "position": {
+                "x": 130,
+                "y": 200
+            }
+        }
+    ]
+}

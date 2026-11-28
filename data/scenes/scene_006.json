@@ -1,0 +1,43 @@
+{
+    "scene_id": "scene_006",
+    "image": "scene_006.png",
+    "total_boxes": 4,
+    "boxes": [
+        {
+            "box_id": "B001",
+            "color": "yellow",
+            "shelf_number": 3,
+            "position": {
+                "x": 130,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B002",
+            "color": "red",
+            "shelf_number": 1,
+            "position": {
+                "x": 390,
+                "y": 80
+            }
+        },
+        {
+            "box_id": "B003",
+            "color": "blue",
+            "shelf_number": 3,
+            "position": {
+                "x": 520,
+                "y": 320
+            }
+        },
+        {
+            "box_id": "B004",
+            "color": "blue",
+            "shelf_number": 2,
+            "position": {
+                "x": 520,
+                "y": 200
+            }
+        }
+    ]
+}
