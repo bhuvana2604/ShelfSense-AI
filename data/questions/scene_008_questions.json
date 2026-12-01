@@ -1,0 +1,37 @@
+{
+    "scene_id": "scene_008",
+    "questions": [
+        {
+            "question": "How many boxes are present?",
+            "answer": 7
+        },
+        {
+            "question": "How many red boxes are present?",
+            "answer": 0
+        },
+        {
+            "question": "How many blue boxes are present?",
+            "answer": 3
+        },
+        {
+            "question": "How many green boxes are present?",
+            "answer": 2
+        },
+        {
+            "question": "How many yellow boxes are present?",
+            "answer": 2
+        },
+        {
+            "question": "How many boxes are on shelf 1?",
+            "answer": 4
+        },
+        {
+            "question": "How many boxes are on shelf 2?",
+            "answer": 2
+        },
+        {
+            "question": "How many boxes are on shelf 3?",
+            "answer": 1
+        }
+    ]
+}
