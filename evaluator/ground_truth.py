@@ -79,3 +79,5 @@ for i in range(1, 11):
     print(f"Ground truth calculated for scene {i:03}")
 
 print("All ground truth answers saved successfully!")
+
+# Testing GitHub push
