@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShelfSense AI | Visual Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>ShelfSense</h2>
+                <span>AI INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#home" class="active">⌂ &nbsp; Overview</a>
+            <a href="#gallery">▦ &nbsp; Image Gallery</a>
+            <a href="#evaluation">◈ &nbsp; Evaluation</a>
+            <a href="#results">▤ &nbsp; Results</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System ready
+        </div>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">VISUAL AI BENCHMARKING PLATFORM</p>
+                <h1>Dashboard Overview</h1>
+            </div>
+            <div class="profile">SS</div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="tag">AI MODEL EVALUATION</span>
+                <h2>Welcome to ShelfSense AI</h2>
+                <p>
+                    Evaluate how accurately vision AI models understand
+                    warehouse shelves, objects, colours and positions.
+                </p>
+                <button id="startButton">Explore Scenes →</button>
+            </div>
+            <div class="welcome-icon">▦</div>
+        </section>
+
+        <section class="stats" id="results">
+
+            <div class="stat-card">
+                <span>Total Questions</span>
+                <h2 id="totalQuestions">--</h2>
+                <small>Questions evaluated</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Correct Answers</span>
+                <h2 id="correctAnswers">--</h2>
+                <small>Correct model responses</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Incorrect Answers</span>
+                <h2 id="incorrectAnswers">--</h2>
+                <small>Incorrect model responses</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Model Accuracy</span>
+                <h2 id="accuracy">--%</h2>
+                <small>Overall accuracy</small>
+            </div>
+
+        </section>
+
+        <section class="content-section" id="gallery">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Warehouse Image Gallery</h2>
+                    <p>Select a scene to explore its visual data.</p>
+                </div>
+
+                <span class="coming-soon" id="galleryStatus">
+                    Loading scenes...
+                </span>
+            </div>
+
+            <div id="galleryGrid" class="gallery-grid">
+                <p>Loading warehouse scenes...</p>
+            </div>
+
+            <div id="sceneDetails" class="scene-details-panel">
+                <h3>Select a scene</h3>
+                <p>Click any warehouse image to explore its details.</p>
+            </div>
+
+        </section>
+
+        <section class="content-section" id="evaluation">
+            <div class="section-heading">
+                <div>
+                    <h2>AI Evaluation</h2>
+                    <p>Compare the model's answers with ground truth.</p>
+                </div>
+            </div>
+
+            <div class="empty-state">
+                <div class="empty-icon">◈</div>
+                <h3>Evaluation not started</h3>
+                <p>Choose a warehouse scene to begin testing.</p>
+            </div>
+        </section>
+
+        <footer>
+            ShelfSense AI · Visual Problem & Model Evaluation
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
