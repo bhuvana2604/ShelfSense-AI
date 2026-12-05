@@ -1,0 +1,58 @@
+{
+    "scene_id": "scene_006",
+    "evaluation_type": "SIMULATED_SAMPLE_NOT_REAL_AI",
+    "total_questions": 8,
+    "correct_answers": 6,
+    "incorrect_answers": 2,
+    "accuracy": 75.0,
+    "results": [
+        {
+            "question": "How many boxes are present?",
+            "correct_answer": 4,
+            "sample_ai_answer": 4,
+            "is_correct": true
+        },
+        {
+            "question": "How many red boxes are present?",
+            "correct_answer": 1,
+            "sample_ai_answer": 1,
+            "is_correct": true
+        },
+        {
+            "question": "How many blue boxes are present?",
+            "correct_answer": 2,
+            "sample_ai_answer": 3,
+            "is_correct": false
+        },
+        {
+            "question": "How many green boxes are present?",
+            "correct_answer": 0,
+            "sample_ai_answer": 0,
+            "is_correct": true
+        },
+        {
+            "question": "How many yellow boxes are present?",
+            "correct_answer": 1,
+            "sample_ai_answer": 1,
+            "is_correct": true
+        },
+        {
+            "question": "How many boxes are on shelf 1?",
+            "correct_answer": 1,
+            "sample_ai_answer": 1,
+            "is_correct": true
+        },
+        {
+            "question": "How many boxes are on shelf 2?",
+            "correct_answer": 1,
+            "sample_ai_answer": 2,
+            "is_correct": false
+        },
+        {
+            "question": "How many boxes are on shelf 3?",
+            "correct_answer": 2,
+            "sample_ai_answer": 2,
+            "is_correct": true
+        }
+    ]
+}

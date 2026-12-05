@@ -1,0 +1,84 @@
+import json
+import os
+
+ground_truth_folder = "data/ground_truth"
+results_folder = "results"
+
+os.makedirs(results_folder, exist_ok=True)
+
+total_questions = 0
+total_correct = 0
+
+
+def generate_sample_answer(correct_answer, index):
+    # Simulate an AI making a few mistakes
+    if index == 2 or index == 6:
+        return correct_answer + 1
+
+    return correct_answer
+
+
+for i in range(1, 11):
+
+    filename = f"{ground_truth_folder}/scene_{i:03}_answers.json"
+
+    with open(filename, "r") as file:
+        data = json.load(file)
+
+    answers = data["answers"]
+
+    evaluation_results = []
+    correct_count = 0
+
+    for index, item in enumerate(answers):
+
+        correct_answer = item["correct_answer"]
+
+        sample_answer = generate_sample_answer(
+            correct_answer, index
+        )
+
+        is_correct = sample_answer == correct_answer
+
+        if is_correct:
+            correct_count += 1
+
+        evaluation_results.append({
+            "question": item["question"],
+            "correct_answer": correct_answer,
+            "sample_ai_answer": sample_answer,
+            "is_correct": is_correct
+        })
+
+    total = len(answers)
+    accuracy = (correct_count / total) * 100
+
+    total_questions += total
+    total_correct += correct_count
+
+    output = {
+        "scene_id": data["scene_id"],
+        "evaluation_type": "SIMULATED_SAMPLE_NOT_REAL_AI",
+        "total_questions": total,
+        "correct_answers": correct_count,
+        "incorrect_answers": total - correct_count,
+        "accuracy": accuracy,
+        "results": evaluation_results
+    }
+
+    output_file = f"{results_folder}/scene_{i:03}_evaluation.json"
+
+    with open(output_file, "w") as file:
+        json.dump(output, file, indent=4)
+
+    print(f"Scene {i:03}: Accuracy = {accuracy:.2f}%")
+
+
+overall_accuracy = (total_correct / total_questions) * 100
+
+print("\n--- OVERALL EVALUATION ---")
+print("Total Questions:", total_questions)
+print("Correct Answers:", total_correct)
+print("Incorrect Answers:", total_questions - total_correct)
+print(f"Overall Accuracy: {overall_accuracy:.2f}%")
+print("Evaluation type: SIMULATED SAMPLE")
