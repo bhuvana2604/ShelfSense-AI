@@ -21,6 +21,7 @@
 
         <nav>
             <a href="#home" class="active">⌂ &nbsp; Overview</a>
+            <a href="#analytics">▥ &nbsp; Scene Analytics</a>
             <a href="#gallery">▦ &nbsp; Image Gallery</a>
             <a href="#evaluation">◈ &nbsp; Evaluation</a>
             <a href="#results">▤ &nbsp; Results</a>
@@ -38,6 +39,9 @@
             <div>
                 <p class="eyebrow">VISUAL AI BENCHMARKING PLATFORM</p>
                 <h1>Dashboard Overview</h1>
+                <p class="dashboard-subtitle">
+                    Monitor your warehouse visual intelligence system.
+                </p>
             </div>
             <div class="profile">SS</div>
         </header>
@@ -55,44 +59,151 @@
             <div class="welcome-icon">▦</div>
         </section>
 
-        <section class="stats" id="results">
+        <section class="stats overview-stats">
+            <div class="stat-card">
+                <span>Total Scenes</span>
+                <h2 id="totalScenes">--</h2>
+                <small>Warehouse images available</small>
+            </div>
 
             <div class="stat-card">
                 <span>Total Questions</span>
                 <h2 id="totalQuestions">--</h2>
-                <small>Questions evaluated</small>
+                <small>Questions available</small>
             </div>
 
             <div class="stat-card">
-                <span>Correct Answers</span>
-                <h2 id="correctAnswers">--</h2>
-                <small>Correct model responses</small>
+                <span>Boxes Detected</span>
+                <h2 id="totalBoxes">--</h2>
+                <small>Across available scenes</small>
             </div>
 
             <div class="stat-card">
-                <span>Incorrect Answers</span>
-                <h2 id="incorrectAnswers">--</h2>
-                <small>Incorrect model responses</small>
+                <span>System Status</span>
+                <h2 id="systemStatus">Checking</h2>
+                <small>Backend connection</small>
             </div>
-
-            <div class="stat-card">
-                <span>Model Accuracy</span>
-                <h2 id="accuracy">--%</h2>
-                <small>Overall accuracy</small>
-            </div>
-
         </section>
 
-        <section class="content-section" id="gallery">
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>System Overview</h2>
+                    <p>Current platform status.</p>
+                </div>
+            </div>
 
+            <div class="system-grid">
+                <div class="system-card">
+                    <div class="system-card-icon">▦</div>
+                    <div>
+                        <h3>Scene Generator</h3>
+                        <p id="sceneStatus">Waiting for data</p>
+                    </div>
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-card-icon">◈</div>
+                    <div>
+                        <h3>Question Engine</h3>
+                        <p id="questionStatus">Waiting for data</p>
+                    </div>
+                    <span class="status-dot"></span>
+                </div>
+
+                <div class="system-card">
+                    <div class="system-card-icon">▤</div>
+                    <div>
+                        <h3>Evaluation Engine</h3>
+                        <p id="evaluationStatus">Not started</p>
+                    </div>
+                    <span class="status-dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="analytics">
+            <div class="section-heading">
+                <div>
+                    <h2>Scene Analytics</h2>
+                    <p>Explore box distribution across warehouse scenes.</p>
+                </div>
+                <span class="coming-soon">Live scene data</span>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Box Colour Distribution</h3>
+                    <p>Distribution of box colours across all scenes.</p>
+                    <div id="colorAnalytics" class="chart-container">
+                        <p>Waiting for scene data...</p>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Shelf-wise Distribution</h3>
+                    <p>Number of boxes present on each shelf.</p>
+                    <div id="shelfAnalytics" class="chart-container">
+                        <p>Waiting for scene data...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card scene-comparison-card">
+                <h3>Scene-wise Box Comparison</h3>
+                <p>Compare the number of boxes in each warehouse scene.</p>
+                <div id="sceneAnalytics" class="chart-container">
+                    <p>Waiting for scene data...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGE GALLERY -->
+
+        <section class="content-section" id="gallery">
             <div class="section-heading">
                 <div>
                     <h2>Warehouse Image Gallery</h2>
-                    <p>Select a scene to explore its visual data.</p>
+                    <p>Search and filter warehouse scenes.</p>
                 </div>
 
                 <span class="coming-soon" id="galleryStatus">
                     Loading scenes...
+                </span>
+            </div>
+
+            <div class="gallery-controls">
+                <input
+                    type="text"
+                    id="sceneSearch"
+                    placeholder="Search scenes by ID..."
+                >
+
+                <select id="colorFilter">
+                    <option value="all">All Colours</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="green">Green</option>
+                    <option value="yellow">Yellow</option>
+                </select>
+
+                <select id="shelfFilter">
+                    <option value="all">All Shelves</option>
+                    <option value="1">Shelf 1</option>
+                    <option value="2">Shelf 2</option>
+                    <option value="3">Shelf 3</option>
+                </select>
+            </div>
+
+            <!-- NEW: SCENE REPORT EXPORT BUTTON -->
+
+            <div class="export-controls">
+                <button id="exportReportButton" type="button">
+                    ↓ Export Scene Report (CSV)
+                </button>
+                <span id="exportStatus">
+                    Download a report of all warehouse scenes.
                 </span>
             </div>
 
@@ -104,21 +215,82 @@
                 <h3>Select a scene</h3>
                 <p>Click any warehouse image to explore its details.</p>
             </div>
-
         </section>
 
         <section class="content-section" id="evaluation">
             <div class="section-heading">
                 <div>
                     <h2>AI Evaluation</h2>
-                    <p>Compare the model's answers with ground truth.</p>
+                    <p>Compare model responses with ground truth.</p>
                 </div>
             </div>
 
-            <div class="empty-state">
-                <div class="empty-icon">◈</div>
-                <h3>Evaluation not started</h3>
-                <p>Choose a warehouse scene to begin testing.</p>
+            <div id="evaluationSummary">
+                <p>Loading evaluation results...</p>
+            </div>
+
+            <div id="evaluationSceneList"></div>
+        </section>
+
+        <section class="content-section" id="results">
+            <div class="section-heading">
+                <div>
+                    <h2>Evaluation Results</h2>
+                    <p>Monitor model performance and accuracy.</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Evaluated</span>
+                    <h2 id="totalEvaluated">--</h2>
+                    <small>Responses evaluated</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Correct Answers</span>
+                    <h2 id="correctAnswers">--</h2>
+                    <small>Correct responses</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Incorrect Answers</span>
+                    <h2 id="incorrectAnswers">--</h2>
+                    <small>Incorrect responses</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Model Accuracy</span>
+                    <h2 id="accuracy">--%</h2>
+                    <small>Overall accuracy</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Activity</h2>
+                    <p>Latest platform events.</p>
+                </div>
+            </div>
+
+            <div class="activity-panel" id="activityList">
+                <div class="activity-item">
+                    <span class="activity-icon">✓</span>
+                    <div>
+                        <h4>Dashboard initialized</h4>
+                        <p>ShelfSense AI platform loaded.</p>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-icon">▦</span>
+                    <div>
+                        <h4>Scene data</h4>
+                        <p>Waiting for warehouse scene information.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -129,6 +301,5 @@
     </main>
 
     <script src="script.js"></script>
-
 </body>
 </html>
